@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stackd.Application/Stackd.Application.csproj" />
+    <Project Path="src/Stackd.Domain/Stackd.Domain.csproj" />
+    <Project Path="src/Stackd.Infrastructure/Stackd.Infrastructure.csproj" />
+    <Project Path="src/Stackd.WebApi/Stackd.WebApi.csproj" />
+  </Folder>
+</Solution>

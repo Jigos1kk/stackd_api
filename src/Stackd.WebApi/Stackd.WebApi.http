@@ -1,0 +1,6 @@
+@Stackd.WebApi_HostAddress = http://localhost:5138
+
+GET {{Stackd.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
