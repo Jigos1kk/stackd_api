@@ -9,7 +9,7 @@ namespace Stackd.Domain.Entity
     {
         public int Id { get; protected set; }
         public Guid Guid { get; protected set; } = Guid.NewGuid();
-        public DateTime CreatedAt { get; protected set; } = DateTime.UtcNow();
+        public DateTime CreatedAt { get; protected set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; protected set; }
     }
 }
