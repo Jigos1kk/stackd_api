@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Stackd.Application.Common;
+using Stackd.Application.Interfaces;
 using Stackd.Infrastructure.Persistence;
+using Stackd.Infrastructure.Services;
 
 namespace Stackd.Infrastructure;
 
@@ -17,6 +20,15 @@ public static class DependencyInjection
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString));
+
+        // Open-generic CRUD: любая сущность : BaseEntity получает сервис автоматически.
+        services.AddScoped(typeof(IBaseService<>), typeof(BaseService<>));
+        services.AddScoped<IGuidResolver, GuidResolver>();
+
+        // Связующие таблицы вне BaseEntity — регистрируются явно.
+        services.AddScoped<IWorkspaceUserService, WorkspaceUserService>();
+        services.AddScoped<IWorkspaceGroupService, WorkspaceGroupService>();
+        services.AddScoped<IWorkspaceGroupUserService, WorkspaceGroupUserService>();
 
         return services;
     }

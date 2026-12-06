@@ -1,4 +1,4 @@
-using Npgsql.NameTranslation;
+using Npgsql;
 
 namespace Stackd.Infrastructure.Persistence;
 
@@ -9,11 +9,7 @@ public sealed class CamelCaseEnumNameTranslator : INpgsqlNameTranslator
 {
     public string TranslateTypeName(string clrName) => clrName;
 
-    public string TranslateTypeNameForRead(string pgName) => pgName;
-
-    public string TranslateEnumLabel(string enumLabel) => ToCamelCase(enumLabel);
-
-    public string TranslateEnumLabelForRead(string pgLabel) => pgLabel;
+    public string TranslateMemberName(string clrName) => ToCamelCase(clrName);
 
     private static string ToCamelCase(string value)
     {

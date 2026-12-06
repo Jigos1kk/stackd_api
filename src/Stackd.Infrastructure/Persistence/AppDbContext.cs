@@ -28,7 +28,7 @@ public class AppDbContext : DbContext
         // PG enum status_category: связывает CLR StatusCategory с PG-типом.
         // CamelCase-переводчик даёт метки todo/inProgress/done/archived,
         // как в схеме dbdiagram (Todo -> todo, InProgress -> inProgress, ...).
-        modelBuilder.MapEnum<StatusCategory>(
+        modelBuilder.HasPostgresEnum<StatusCategory>(
             name: "status_category",
             nameTranslator: new CamelCaseEnumNameTranslator());
 
