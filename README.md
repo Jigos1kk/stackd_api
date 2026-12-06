@@ -6,5 +6,3 @@
 
 Схема базы данных доступна по ссылке:  
 [DBDiagram](https://dbdiagram.io/d/Stackd-6b115e891307422b2654f062)
-
-<iframe width="560" height="315" src="https://dbdiagram.io/e/6b115e891307422b2654f062/6b1167c10fc18105d0742dfa"></iframe>
